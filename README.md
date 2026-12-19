@@ -46,8 +46,7 @@ Classes: `with_mask`, `without_mask`, `mask_weared_incorrect`
 
 1. Click the **Open in Colab** badge above.
 2. `Runtime → Change runtime type → T4 GPU`.
-3. Add Kaggle credentials: either Colab Secrets `KAGGLE_USERNAME` / `KAGGLE_KEY`, or upload `kaggle.json` when asked
-   (Kaggle → Settings → API → *Create New Token*).
+3. No Kaggle key needed: the notebook downloads the public dataset with `kagglehub`.
 4. `Runtime → Run all`. Training takes about 10–15 minutes.
 5. The last cells download `best.pt` (or push it straight to this repo with a `GITHUB_TOKEN` secret).
 
