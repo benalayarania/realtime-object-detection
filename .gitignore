@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+runs/
+dataset/
+raw/
+kaggle.json
+outputs/*.mp4
+outputs/snap_*.png
+# keep the trained model in models/best.pt, ignore downloaded base weights
+yolov8*.pt
+yolo11*.pt
