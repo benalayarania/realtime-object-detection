@@ -59,7 +59,7 @@ python -m venv .venv
 .venv\Scripts\activate          # Windows  (Linux/macOS: source .venv/bin/activate)
 pip install -r requirements.txt
 
-# copy best.pt from Colab into models/, then:
+# the trained model is already in models/best.pt
 python src/dashboard.py                      # webcam
 python src/dashboard.py --source video.mp4   # video file
 python src/dashboard.py --conf 0.5 --width 1280
