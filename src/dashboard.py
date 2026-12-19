@@ -90,7 +90,7 @@ def draw_panel(h, names, counts, fps, latency_ms, fps_hist, conf, recording, pau
         cv2.rectangle(p, (tx, ty), (tx + tw, ty + 56), (48, 44, 40), -1)
         put(p, k, (tx + 10, ty + 20), 0.45, MUTED)
         put(p, v, (tx + 10, ty + 46), 0.7, FG, 2)
-    y += 2 * 66 + 10
+    y += 2 * 66 + 18
 
     # per-class bars (current frame)
     put(p, "Objects in frame", (16, y), 0.5, MUTED)
@@ -104,7 +104,8 @@ def draw_panel(h, names, counts, fps, latency_ms, fps_hist, conf, recording, pau
         put(p, names[cid][:18], (16, y), 0.45, FG)
         bx, bw = 170, PANEL_W - 170 - 50
         cv2.rectangle(p, (bx, y - 12), (bx + bw, y + 2), (55, 50, 46), -1)
-        cv2.rectangle(p, (bx, y - 12), (bx + int(bw * n / max_c), y + 2), color(cid), -1)
+        if n:
+            cv2.rectangle(p, (bx, y - 12), (bx + int(bw * n / max_c), y + 2), color(cid), -1)
         put(p, str(n), (PANEL_W - 40, y), 0.45, FG)
 
     # FPS history sparkline
