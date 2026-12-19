@@ -165,7 +165,12 @@ def main():
             scale = args.width / frame.shape[1]
             frame = cv2.resize(frame, (args.width, int(frame.shape[0] * scale)))
 
-            conf = max(cv2.getTrackbarPos("Confidence %", WIN), 1) / 100
+            try:
+                conf = max(cv2.getTrackbarPos("Confidence %", WIN), 1) / 100
+            except cv2.error:  # window not ready yet, or closed by the user
+                if canvas is not None:
+                    break
+                conf = args.conf
             t0 = time.time()
             result = model.predict(frame, conf=conf, imgsz=args.imgsz, verbose=False)[0]
             latency = (time.time() - t0) * 1000
@@ -187,6 +192,8 @@ def main():
 
         cv2.imshow(WIN, canvas)
         key = cv2.waitKey(1) & 0xFF
+        if cv2.getWindowProperty(WIN, cv2.WND_PROP_VISIBLE) < 1:  # closed with the X button
+            break
         if key in (ord("q"), 27):
             break
         if key == ord("p"):
