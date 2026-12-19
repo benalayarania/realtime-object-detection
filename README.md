@@ -75,3 +75,24 @@ For PASCAL VOC datasets, edit `CLASSES` in `src/prepare_dataset.py`.
 ## Tech stack
 
 Python · Ultralytics YOLOv8 · PyTorch · OpenCV · Kaggle API · Google Colab
+
+## Results
+
+Trained on Colab (Tesla T4, YOLOv8n, 60 epochs, ~15 min).
+
+| Split | Precision | Recall | mAP50 | mAP50-95 |
+|---|---|---|---|---|
+| Validation (127 images) | 0.854 | 0.839 | 0.877 | 0.617 |
+| Test (42 unseen images) | 0.955 | 0.690 | 0.810 | 0.572 |
+
+Per class (validation mAP50): `with_mask` 0.968 · `without_mask` 0.859 · `mask_weared_incorrect` 0.803
+
+CPU speed (Intel i7-1165G7): ~97 ms per frame (≈10 FPS); GPU (T4): ~6 ms per frame.
+
+![Dashboard](outputs/dashboard_demo.png)
+
+| Confusion matrix (test) | Precision–Recall curve (test) |
+|---|---|
+| ![Confusion matrix](outputs/confusion_matrix.svg) | ![PR curve](outputs/pr_curve.svg) |
+
+![Test predictions](outputs/test_predictions.jpg)
